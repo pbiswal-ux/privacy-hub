@@ -3,111 +3,599 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PrivacyHub Onboarding</title>
+<title>PrivacyHub - Get Started</title>
 
 <style>
 :root {
-  --bg:#020617;
-  --card:#020617;
-  --border:rgba(148,163,184,.35);
-  --text:#e5e7eb;
-  --muted:#9ca3af;
-  --primary:#5eead4;
-  --danger:#f87171;
-  --success:#22c55e;
-  --radius:18px;
+  --bg: #ffffff;
+  --bg-secondary: #f8fafc;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --border-light: #f1f5f9;
+  --text: #1e293b;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  --primary: #0d9488;
+  --primary-light: #ccfbf1;
+  --primary-dark: #0f766e;
+  --danger: #ef4444;
+  --danger-light: #fee2e2;
+  --success: #10b981;
+  --success-light: #d1fae5;
+  --warning: #f59e0b;
+  --warning-light: #fef3c7;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 16px;
 }
 
-* { box-sizing:border-box; font-family:system-ui; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  display:flex;
-  justify-content:center;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
 }
 
 .app {
-  width:100%;
-  max-width:420px;
-  min-height:100vh;
-  padding:20px;
+  width: 100%;
+  max-width: 400px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 20px;
+  background: var(--bg);
 }
 
-.card {
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  padding:20px;
-  background:radial-gradient(circle at top, rgba(255,255,255,.08), transparent 60%);
+/* Progress bar */
+.progress-bar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 32px;
 }
 
-h1 { font-size:22px; margin:0 0 8px; }
-p { font-size:14px; color:var(--muted); }
-
-button {
-  width:100%;
-  padding:14px;
-  margin-top:14px;
-  border-radius:14px;
-  border:none;
-  font-size:14px;
-  font-weight:600;
-  cursor:pointer;
+.progress-dot {
+  flex: 1;
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  transition: background 0.3s ease;
 }
 
-.primary {
-  background:linear-gradient(135deg,#22c55e,#5eead4);
-  color:#020617;
+.progress-dot.active {
+  background: var(--primary);
 }
 
-.secondary {
-  background:transparent;
-  color:var(--text);
-  border:1px solid var(--border);
+.progress-dot.completed {
+  background: var(--success);
 }
 
-.input {
-  margin-top:14px;
-}
-
-input {
-  width:100%;
-  padding:14px;
-  border-radius:12px;
-  background:rgba(255,255,255,.04);
-  border:1px solid var(--border);
-  color:var(--text);
-  font-size:14px;
-}
-
+/* Step container */
 .step {
-  display:none;
+  display: none;
+  flex-direction: column;
+  flex: 1;
 }
+
 .step.active {
-  display:block;
+  display: flex;
 }
 
-.permission {
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:14px;
-  margin-top:12px;
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 32px;
 }
 
-.permission strong {
-  display:block;
-  font-size:14px;
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--primary);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
 }
 
-.permission span {
-  font-size:12px;
-  color:var(--muted);
+.logo-text {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
 }
 
-.progress {
-  font-size:12px;
-  color:var(--muted);
-  margin-bottom:12px;
+/* Typography */
+h1 {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.subtitle {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+/* Feature list */
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius);
+}
+
+.feature-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--primary-light);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.feature-content h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.feature-content p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* Privacy badge */
+.privacy-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: var(--success-light);
+  border-radius: 20px;
+  font-size: 12px;
+  color: #047857;
+  margin-bottom: 24px;
+}
+
+.privacy-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--success);
+  border-radius: 50%;
+}
+
+/* Form inputs */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 15px;
+  color: var(--text);
+  background: var(--bg);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+}
+
+.form-input::placeholder {
+  color: var(--text-muted);
+}
+
+.form-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+/* Permission cards */
+.permission-card {
+  background: var(--bg-secondary);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.permission-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.permission-icon {
+  width: 32px;
+  height: 32px;
+  background: white;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.permission-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.permission-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* Data handling notice */
+.data-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  background: var(--primary-light);
+  border-radius: var(--radius);
+  margin-top: 16px;
+}
+
+.data-notice-icon {
+  font-size: 14px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.data-notice p {
+  font-size: 12px;
+  color: #0f766e;
+  line-height: 1.4;
+}
+
+/* Summary list */
+.summary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.summary-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius);
+}
+
+.summary-item-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.summary-icon {
+  width: 28px;
+  height: 28px;
+  background: white;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.summary-label {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.summary-status {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+.summary-status.granted {
+  background: var(--success-light);
+  color: #047857;
+}
+
+.summary-status.skipped {
+  background: var(--border-light);
+  color: var(--text-secondary);
+}
+
+/* Scan progress */
+.scan-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.scan-animation {
+  width: 120px;
+  height: 120px;
+  background: var(--primary-light);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.scan-animation::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+  border-top-color: transparent;
+  animation: spin 1.5s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.scan-icon {
+  font-size: 40px;
+}
+
+.scan-status {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-top: 8px;
+}
+
+.scan-list {
+  text-align: left;
+  width: 100%;
+  max-width: 280px;
+  margin: 20px auto 0;
+}
+
+.scan-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.scan-item.completed {
+  color: var(--success);
+}
+
+.scan-item.active {
+  color: var(--primary);
+}
+
+/* Buttons */
+.btn-container {
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.btn {
+  width: 100%;
+  padding: 16px;
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  margin-top: 10px;
+}
+
+.btn-secondary:hover {
+  background: var(--bg-secondary);
+}
+
+.btn-link {
+  background: transparent;
+  color: var(--text-secondary);
+  font-weight: 500;
+  padding: 12px;
+}
+
+.btn-link:hover {
+  color: var(--text);
+}
+
+/* Success state */
+.success-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.success-icon {
+  width: 80px;
+  height: 80px;
+  background: var(--success-light);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  margin-bottom: 24px;
+}
+
+.success-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.success-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  max-width: 280px;
+}
+
+/* Stats preview */
+.stats-preview {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 32px 0;
+  width: 100%;
+}
+
+.stat-item {
+  background: var(--bg-secondary);
+  border-radius: var(--radius);
+  padding: 16px 12px;
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Additional inputs step */
+.input-section-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+  margin-top: 24px;
+}
+
+.input-section-title:first-child {
+  margin-top: 0;
+}
+
+.optional-badge {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Checkbox option */
+.checkbox-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius);
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+.checkbox-option input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+  margin-top: 2px;
+}
+
+.checkbox-content {
+  flex: 1;
+}
+
+.checkbox-content strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.checkbox-content span {
+  font-size: 12px;
+  color: var(--text-secondary);
 }
 </style>
 </head>
@@ -115,157 +603,454 @@ input {
 <body>
 <div class="app">
 
-<!-- STEP 1 -->
-<div class="step active card">
-  <div class="progress">Step 1 of 6</div>
-  <h1>Welcome to PrivacyHub</h1>
-  <p>
-    PrivacyHub helps you see, control, and reduce how your personal data is used
-    across apps and online services.
-  </p>
-  <p>
-    <strong>No account required.</strong><br>
-    All scanning happens locally on your device.
-  </p>
-  <button class="primary" onclick="next()">Get started</button>
+<!-- STEP 1: Welcome -->
+<div class="step active" data-step="1">
+  <div class="progress-bar">
+    <div class="progress-dot active"></div>
+    <div class="progress-dot"></div>
+    <div class="progress-dot"></div>
+    <div class="progress-dot"></div>
+    <div class="progress-dot"></div>
+    <div class="progress-dot"></div>
+    <div class="progress-dot"></div>
+  </div>
+
+  <div class="logo">
+    <div class="logo-icon">PH</div>
+    <div class="logo-text">PrivacyHub</div>
+  </div>
+
+  <h1>Take control of your personal data</h1>
+  <p class="subtitle">PrivacyHub scans your phone to show you exactly who has your data and helps you take it back.</p>
+
+  <div class="feature-list">
+    <div class="feature-item">
+      <div class="feature-icon">1</div>
+      <div class="feature-content">
+        <h3>Scan your apps</h3>
+        <p>See what data each app collects and shares</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">2</div>
+      <div class="feature-content">
+        <h3>Check for breaches</h3>
+        <p>Find if your data has been leaked online</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">3</div>
+      <div class="feature-content">
+        <h3>Delete your data</h3>
+        <p>One-tap requests to remove your info</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="privacy-badge">100% local - your data never leaves your device</div>
+
+  <div class="btn-container">
+    <button class="btn btn-primary" onclick="next()">Get Started</button>
+  </div>
 </div>
 
-<!-- STEP 2 -->
-<div class="step card">
-  <div class="progress">Step 2 of 6</div>
+<!-- STEP 2: About You -->
+<div class="step" data-step="2">
+  <div class="progress-bar">
+    <div class="progress-dot completed"></div>
+    <div class="progress-dot active"></div>
+    <div class="progress-dot"></div>
+    <div class="progress-dot"></div>
+    <div class="progress-dot"></div>
+    <div class="progress-dot"></div>
+    <div class="progress-dot"></div>
+  </div>
+
   <h1>About you</h1>
-  <p>
-    This helps us personalize your privacy report.
-    Your details stay on your device.
-  </p>
+  <p class="subtitle">We use this info to find your accounts and check for data breaches. Everything stays on your device.</p>
 
-  <div class="input">
-    <input placeholder="Full name" id="name">
-  </div>
-  <div class="input">
-    <input placeholder="Primary email address" id="email">
+  <div class="input-section-title">Required information</div>
+
+  <div class="form-group">
+    <label class="form-label">Full Name</label>
+    <input type="text" class="form-input" placeholder="John Smith" id="fullName">
+    <p class="form-hint">Used to match your accounts across services</p>
   </div>
 
-  <button class="primary" onclick="next()">Continue</button>
+  <div class="form-group">
+    <label class="form-label">Primary Email</label>
+    <input type="email" class="form-input" placeholder="john@email.com" id="primaryEmail">
+    <p class="form-hint">We'll check this for data breaches and signups</p>
+  </div>
+
+  <div class="input-section-title">Additional emails <span class="optional-badge">(optional)</span></div>
+
+  <div class="form-group">
+    <input type="email" class="form-input" placeholder="work@company.com" id="secondaryEmail">
+  </div>
+
+  <div class="input-section-title">Phone number <span class="optional-badge">(optional)</span></div>
+
+  <div class="form-group">
+    <input type="tel" class="form-input" placeholder="+1 (555) 123-4567" id="phoneNumber">
+    <p class="form-hint">Helps find SMS-verified accounts</p>
+  </div>
+
+  <div class="btn-container">
+    <button class="btn btn-primary" onclick="next()">Continue</button>
+    <button class="btn btn-link" onclick="next()">Skip for now</button>
+  </div>
 </div>
 
-<!-- STEP 3 -->
-<div class="step card">
-  <div class="progress">Step 3 of 6</div>
-  <h1>Scan installed apps</h1>
-  <p>
-    We’ll scan the apps installed on your phone to:
-  </p>
-
-  <div class="permission">
-    <strong>✔ Identify high-risk apps</strong>
-    <span>Based on permissions, trackers, and background activity</span>
+<!-- STEP 3: App Scan Permission -->
+<div class="step" data-step="3">
+  <div class="progress-bar">
+    <div class="progress-dot completed"></div>
+    <div class="progress-dot completed"></div>
+    <div class="progress-dot active"></div>
+    <div class="progress-dot"></div>
+    <div class="progress-dot"></div>
+    <div class="progress-dot"></div>
+    <div class="progress-dot"></div>
   </div>
 
-  <div class="permission">
-    <strong>✔ Show what data each app can access</strong>
-    <span>Location, contacts, microphone, camera, etc.</span>
+  <h1>Scan your apps</h1>
+  <p class="subtitle">We'll analyze the apps on your phone to show you their privacy risks.</p>
+
+  <div class="permission-card">
+    <div class="permission-header">
+      <div class="permission-icon">1</div>
+      <div class="permission-title">Find risky apps</div>
+    </div>
+    <p class="permission-desc">Identify apps with excessive permissions, known trackers, or shady data practices.</p>
   </div>
 
-  <p style="margin-top:12px;">
-    We do <strong>not</strong> read app content or messages.
-  </p>
+  <div class="permission-card">
+    <div class="permission-header">
+      <div class="permission-icon">2</div>
+      <div class="permission-title">See what they access</div>
+    </div>
+    <p class="permission-desc">Location, contacts, photos, microphone - know exactly what each app can see.</p>
+  </div>
 
-  <button class="primary" onclick="next()">Allow app scan</button>
+  <div class="permission-card">
+    <div class="permission-header">
+      <div class="permission-icon">3</div>
+      <div class="permission-title">Get privacy scores</div>
+    </div>
+    <p class="permission-desc">Each app gets a simple risk rating so you know which ones to watch.</p>
+  </div>
+
+  <div class="data-notice">
+    <span class="data-notice-icon">*</span>
+    <p>We only scan app names and permissions. We never read your messages, photos, or any app content.</p>
+  </div>
+
+  <div class="btn-container">
+    <button class="btn btn-primary" onclick="grantAppScan()">Allow App Scan</button>
+    <button class="btn btn-secondary" onclick="skipAppScan()">Not now</button>
+  </div>
 </div>
 
-<!-- STEP 4 -->
-<div class="step card">
-  <div class="progress">Step 4 of 6</div>
-  <h1>Scan email for sign-ups</h1>
-  <p>
-    With your permission, PrivacyHub can scan your email inbox metadata to find:
-  </p>
-
-  <div class="permission">
-    <strong>✔ Websites & apps you signed up for</strong>
-    <span>Accounts created using this email</span>
+<!-- STEP 4: Email Scan Permission -->
+<div class="step" data-step="4">
+  <div class="progress-bar">
+    <div class="progress-dot completed"></div>
+    <div class="progress-dot completed"></div>
+    <div class="progress-dot completed"></div>
+    <div class="progress-dot active"></div>
+    <div class="progress-dot"></div>
+    <div class="progress-dot"></div>
+    <div class="progress-dot"></div>
   </div>
 
-  <div class="permission">
-    <strong>✔ Old & unused services</strong>
-    <span>So you can request data deletion</span>
+  <h1>Find your accounts</h1>
+  <p class="subtitle">Scan your email to discover all the services you've signed up for over the years.</p>
+
+  <div class="permission-card">
+    <div class="permission-header">
+      <div class="permission-icon">@</div>
+      <div class="permission-title">Discover signups</div>
+    </div>
+    <p class="permission-desc">Find welcome emails and confirmations from sites you've registered on.</p>
   </div>
 
-  <p style="margin-top:12px;">
-    We only scan sender names & subjects —<br>
-    <strong>not email content.</strong>
-  </p>
+  <div class="permission-card">
+    <div class="permission-header">
+      <div class="permission-icon">-</div>
+      <div class="permission-title">Find unused accounts</div>
+    </div>
+    <p class="permission-desc">Identify old services you forgot about that still have your data.</p>
+  </div>
 
-  <button class="primary" onclick="next()">Allow email scan</button>
-  <button class="secondary" onclick="next()">Skip for now</button>
+  <div class="data-notice">
+    <span class="data-notice-icon">*</span>
+    <p>We only scan email senders and subject lines - never the actual content of your emails.</p>
+  </div>
+
+  <div class="btn-container">
+    <button class="btn btn-primary" onclick="grantEmailScan()">Connect Email</button>
+    <button class="btn btn-secondary" onclick="skipEmailScan()">Skip for now</button>
+  </div>
 </div>
 
-<!-- STEP 5 -->
-<div class="step card">
-  <div class="progress">Step 5 of 6</div>
-  <h1>Permissions summary</h1>
-  <p>You’re allowing PrivacyHub to:</p>
-
-  <div class="permission">
-    <strong>Installed apps access</strong>
-    <span>To analyze permissions & risk</span>
+<!-- STEP 5: Data Breach Check -->
+<div class="step" data-step="5">
+  <div class="progress-bar">
+    <div class="progress-dot completed"></div>
+    <div class="progress-dot completed"></div>
+    <div class="progress-dot completed"></div>
+    <div class="progress-dot completed"></div>
+    <div class="progress-dot active"></div>
+    <div class="progress-dot"></div>
+    <div class="progress-dot"></div>
   </div>
 
-  <div class="permission">
-    <strong>Email metadata access</strong>
-    <span>To detect online accounts</span>
+  <h1>Check for breaches</h1>
+  <p class="subtitle">We'll check if your email or phone number has appeared in known data breaches.</p>
+
+  <div class="permission-card">
+    <div class="permission-header">
+      <div class="permission-icon">!</div>
+      <div class="permission-title">Check breach databases</div>
+    </div>
+    <p class="permission-desc">We query trusted services like HaveIBeenPwned to check your exposure.</p>
   </div>
 
-  <p style="margin-top:12px;">
-    You can revoke any permission at any time.
-  </p>
+  <div class="permission-card">
+    <div class="permission-header">
+      <div class="permission-icon">*</div>
+      <div class="permission-title">Dark web monitoring</div>
+    </div>
+    <p class="permission-desc">Get alerts if your data appears in new breaches or on the dark web.</p>
+  </div>
 
-  <button class="primary" onclick="next()">Confirm & start scan</button>
+  <label class="checkbox-option">
+    <input type="checkbox" id="breachAlerts" checked>
+    <div class="checkbox-content">
+      <strong>Enable breach alerts</strong>
+      <span>Get notified when your data appears in new breaches</span>
+    </div>
+  </label>
+
+  <div class="btn-container">
+    <button class="btn btn-primary" onclick="next()">Enable Breach Check</button>
+    <button class="btn btn-secondary" onclick="next()">Skip</button>
+  </div>
 </div>
 
-<!-- STEP 6 -->
-<div class="step card">
-  <div class="progress">Step 6 of 6</div>
-  <h1>Scanning your privacy</h1>
-  <p>
-    This may take a few moments.
-  </p>
+<!-- STEP 6: Permissions Summary -->
+<div class="step" data-step="6">
+  <div class="progress-bar">
+    <div class="progress-dot completed"></div>
+    <div class="progress-dot completed"></div>
+    <div class="progress-dot completed"></div>
+    <div class="progress-dot completed"></div>
+    <div class="progress-dot completed"></div>
+    <div class="progress-dot active"></div>
+    <div class="progress-dot"></div>
+  </div>
 
-  <p style="margin-top:12px;">
-    • Analyzing installed apps<br>
-    • Checking permissions<br>
-    • Finding connected services
-  </p>
+  <h1>Ready to scan</h1>
+  <p class="subtitle">Here's what you've allowed PrivacyHub to do. You can change these anytime.</p>
 
-  <button class="primary" onclick="next()">View results</button>
+  <div class="summary-list">
+    <div class="summary-item">
+      <div class="summary-item-left">
+        <div class="summary-icon">A</div>
+        <span class="summary-label">Installed apps</span>
+      </div>
+      <span class="summary-status" id="appScanStatus">Granted</span>
+    </div>
+    <div class="summary-item">
+      <div class="summary-item-left">
+        <div class="summary-icon">@</div>
+        <span class="summary-label">Email accounts</span>
+      </div>
+      <span class="summary-status" id="emailScanStatus">Granted</span>
+    </div>
+    <div class="summary-item">
+      <div class="summary-item-left">
+        <div class="summary-icon">!</div>
+        <span class="summary-label">Breach monitoring</span>
+      </div>
+      <span class="summary-status granted">Enabled</span>
+    </div>
+  </div>
+
+  <div class="data-notice">
+    <span class="data-notice-icon">*</span>
+    <p>All data stays on your device. You can revoke any permission at any time from Settings.</p>
+  </div>
+
+  <div class="btn-container">
+    <button class="btn btn-primary" onclick="startScan()">Start Privacy Scan</button>
+  </div>
 </div>
 
-<!-- DONE -->
-<div class="step card">
-  <h1>You're all set 🎉</h1>
-  <p>
-    PrivacyHub has finished analyzing your device.
-  </p>
-  <p>
-    You’re now in control of your personal data.
-  </p>
+<!-- STEP 7: Scanning -->
+<div class="step" data-step="7">
+  <div class="progress-bar">
+    <div class="progress-dot completed"></div>
+    <div class="progress-dot completed"></div>
+    <div class="progress-dot completed"></div>
+    <div class="progress-dot completed"></div>
+    <div class="progress-dot completed"></div>
+    <div class="progress-dot completed"></div>
+    <div class="progress-dot active"></div>
+  </div>
 
-  <button class="primary">Go to dashboard</button>
+  <div class="scan-container">
+    <div class="scan-animation">
+      <span class="scan-icon">O</span>
+    </div>
+    <h1>Scanning...</h1>
+    <p class="scan-status">This may take a minute</p>
+
+    <div class="scan-list">
+      <div class="scan-item completed" id="scan1">Installed apps</div>
+      <div class="scan-item active" id="scan2">Checking permissions</div>
+      <div class="scan-item" id="scan3">Finding online accounts</div>
+      <div class="scan-item" id="scan4">Checking for breaches</div>
+      <div class="scan-item" id="scan5">Calculating privacy score</div>
+    </div>
+  </div>
+
+  <div class="btn-container">
+    <button class="btn btn-primary" id="viewResultsBtn" onclick="showResults()" style="display:none;">View Your Results</button>
+  </div>
+</div>
+
+<!-- STEP 8: Complete -->
+<div class="step" data-step="8">
+  <div class="progress-bar">
+    <div class="progress-dot completed"></div>
+    <div class="progress-dot completed"></div>
+    <div class="progress-dot completed"></div>
+    <div class="progress-dot completed"></div>
+    <div class="progress-dot completed"></div>
+    <div class="progress-dot completed"></div>
+    <div class="progress-dot completed"></div>
+  </div>
+
+  <div class="success-container">
+    <div class="success-icon">Y</div>
+    <h1 class="success-title">Scan Complete</h1>
+    <p class="success-desc">We found some things you should know about. Let's take a look at your privacy dashboard.</p>
+
+    <div class="stats-preview">
+      <div class="stat-item">
+        <div class="stat-value">22</div>
+        <div class="stat-label">Apps</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">3</div>
+        <div class="stat-label">Breaches</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">72%</div>
+        <div class="stat-label">Score</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="btn-container">
+    <button class="btn btn-primary" onclick="goToDashboard()">Go to Dashboard</button>
+  </div>
 </div>
 
 </div>
 
 <script>
-let current = 0;
-const steps = document.querySelectorAll('.step');
+let currentStep = 1;
+const totalSteps = 8;
+let permissions = {
+  appScan: false,
+  emailScan: false,
+  breachCheck: true
+};
 
 function next() {
-  steps[current].classList.remove('active');
-  current++;
-  if (steps[current]) {
-    steps[current].classList.add('active');
+  if (currentStep < totalSteps) {
+    document.querySelector(`.step[data-step="${currentStep}"]`).classList.remove('active');
+    currentStep++;
+    document.querySelector(`.step[data-step="${currentStep}"]`).classList.add('active');
+
+    if (currentStep === 7) {
+      simulateScan();
+    }
   }
+}
+
+function grantAppScan() {
+  permissions.appScan = true;
+  updateSummary();
+  next();
+}
+
+function skipAppScan() {
+  permissions.appScan = false;
+  updateSummary();
+  next();
+}
+
+function grantEmailScan() {
+  permissions.emailScan = true;
+  updateSummary();
+  next();
+}
+
+function skipEmailScan() {
+  permissions.emailScan = false;
+  updateSummary();
+  next();
+}
+
+function updateSummary() {
+  const appStatus = document.getElementById('appScanStatus');
+  const emailStatus = document.getElementById('emailScanStatus');
+
+  if (appStatus) {
+    appStatus.textContent = permissions.appScan ? 'Granted' : 'Skipped';
+    appStatus.className = `summary-status ${permissions.appScan ? 'granted' : 'skipped'}`;
+  }
+
+  if (emailStatus) {
+    emailStatus.textContent = permissions.emailScan ? 'Granted' : 'Skipped';
+    emailStatus.className = `summary-status ${permissions.emailScan ? 'granted' : 'skipped'}`;
+  }
+}
+
+function startScan() {
+  next();
+}
+
+function simulateScan() {
+  const items = ['scan1', 'scan2', 'scan3', 'scan4', 'scan5'];
+  let index = 0;
+
+  const interval = setInterval(() => {
+    if (index > 0) {
+      document.getElementById(items[index - 1]).classList.remove('active');
+      document.getElementById(items[index - 1]).classList.add('completed');
+    }
+
+    if (index < items.length) {
+      document.getElementById(items[index]).classList.add('active');
+      index++;
+    } else {
+      clearInterval(interval);
+      document.getElementById('viewResultsBtn').style.display = 'block';
+    }
+  }, 800);
+}
+
+function showResults() {
+  next();
+}
+
+function goToDashboard() {
+  window.location.href = 'PrivacyHub.html';
 }
 </script>
 
