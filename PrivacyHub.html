@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="en" data-color-scheme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>PrivacyHub Demo</title>
+  <style>
+    /* ===== Design System (light/dark ready) ===== */
+    :root {
+      --color-cream-50: #f9fafb;
+      --color-cream-100: #ffffff;
+      --color-slate-900: #0f172a;
+      --color-slate-500: #6b7280;
+      --color-gray-200: #e5e7eb;
+      --color-gray-300: #d1d5db;
+      --color-gray-400: #9ca3af;
+      --color-gray-600: #4b5563;
+      --color-brown-600-rgb: 94, 82, 64;
+      --color-teal-500-rgb: 32, 178, 170;
+      --color-teal-300-rgb: 94, 234, 212;
+      --color-red-500-rgb: 239, 68, 68;
+      --color-orange-500-rgb: 245, 158, 11;
+      --color-success-rgb: 34, 197, 94;
+      --color-error-rgb: 239, 68, 68;
+      --color-warning-rgb: 245, 158, 11;
+      --color-info-rgb: 59, 130, 246;
+
+      --color-background: var(--color-cream-50);
+      --color-surface: var(--color-cream-100);
+      --color-text: var(--color-slate-900);
+      --color-text-secondary: var(--color-slate-500);
+      --color-primary: #20b2aa;
+      --color-primary-hover: #1a9b93;
+      --color-primary-active: #11827b;
+      --color-secondary: rgba(var(--color-brown-600-rgb), 0.08);
+      --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.16);
+      --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.24);
+      --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+      --color-btn-primary-text: #f9fafb;
+      --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+      --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+      --color-error: #ef4444;
+      --color-success: #22c55e;
+      --color-warning: #f59e0b;
+      --color-info: #6b7280;
+      --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+
+      --font-family-base: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", Roboto, sans-serif;
+      --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
+        monospace;
+
+      --radius-sm: 6px;
+      --radius-base: 10px;
+      --radius-lg: 14px;
+      --radius-full: 9999px;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 6px rgba(15, 23, 42, 0.08), 0 2px 4px rgba(15, 23, 42, 0.06);
+
+      --space-4: 4px;
+      --space-8: 8px;
+      --space-12: 12px;
+      --space-16: 16px;
+      --space-20: 20px;
+      --space-24: 24px;
+      --space-32: 32px;
+
+      --duration-fast: 140ms;
+      --duration-normal: 220ms;
+      --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-background: #020617;
+        --color-surface: #020617;
+        --color-text: #e5e7eb;
+        --color-text-secondary: #9ca3af;
+        --color-border: rgba(148, 163, 184, 0.35);
+        --color-card-border: rgba(148, 163, 184, 0.25);
+        --color-card-border-inner: rgba(148, 163, 184, 0.2);
+        --color-btn-primary-text: #020617;
+        --color-primary: #5eead4;
+        --color-primary-hover: #2dd4bf;
+        --color-primary-active: #14b8a6;
+        --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.7), 0 1px 2px rgba(15, 23, 42, 0.6);
+        --shadow-md: 0 10px 20px rgba(15, 23, 42, 0.9);
+      }
+    }
+
+    [data-color-scheme="dark"] {
+      --color-background: #020617;
+      --color-surface: #020617;
+      --color-text: #e5e7eb;
+      --color-text-secondary: #9ca3af;
+      --color-border: rgba(148, 163, 184, 0.35);
+      --color-card-border: rgba(148, 163, 184, 0.25);
+      --color-card-border-inner: rgba(148, 163, 184, 0.2);
+      --color-btn-primary-text: #020617;
+      --color-primary: #5eead4;
+      --color-primary-hover: #2dd4bf;
+      --color-primary-active: #14b8a6;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.7), 0 1px 2px rgba(15, 23, 42, 0.6);
+      --shadow-md: 0 10px 20px rgba(15, 23, 42, 0.9);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-family-base);
+      background-color: var(--color-background);
+      color: var(--color-text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 420px;
+      min-height: 100vh;
+      background: radial-gradient(circle at top left, rgba(32, 178, 170, 0.12), transparent 55%),
+                  radial-gradient(circle at top right, rgba(244, 114, 182, 0.08), transparent 55%),
+                  var(--color-background);
+      display: flex;
+      flex-direction: column;
+      padding: var(--space-12);
+    }
+
+    @media (min-width: 768px) {
+      .app-shell {
+        margin: var(--space-24) auto;
+        border-radius: 24px;
+        box-shadow: 0 24px 50px rgba(15, 23, 42, 0.2);
+        border: 1px solid rgba(148, 163, 184, 0.3);
+      }
+    }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-8);
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-8) var(--space-4);
+    }
+
+    .logo-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-8);
+    }
+
+    .logo-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: conic-gradient(from 210deg, #20b2aa, #22c55e, #f59e0b, #ef4444, #20b2aa);
+      padding: 2px;
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.1);
+    }
+
+    .logo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.9), transparent 55%),
+                  radial-gradient(circle at 80% 80%, rgba(15,23,42,0.6), transparent 55%),
+                  #020617;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-text span:first-child {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .logo-text span:last-child {
+      font-size: 11px;
+      color: var(--color-text-secondary);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: var(--space-8);
+      align-items: center;
+    }
+
+    .icon-button {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      background: radial-gradient(circle at 30% 0%, rgba(255,255,255,0.14), transparent 60%),
+                  rgba(15, 23, 42, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e5e7eb;
+      cursor: pointer;
+      transition: transform var(--duration-fast) var(--ease-standard),
+                  box-shadow var(--duration-fast) var(--ease-standard),
+                  background var(--duration-fast) var(--ease-standard),
+                  border-color var(--duration-fast) var(--ease-standard);
+      box-shadow: 0 8px 16px rgba(15, 23, 42, 0.35);
+    }
+
+    .icon-button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.5);
+      border-color: rgba(94, 234, 212, 0.9);
+    }
+
+    .icon-button:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.6);
+    }
+
+    .theme-toggle {
+      font-size: 14px;
+    }
+
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-16);
+      padding: 0 var(--space-4) var(--space-12);
+      overflow-y: auto;
+    }
+
+    .section-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-8);
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+    }
+
+    .section-link {
+      font-size: 11px;
+      color: var(--color-primary);
+      cursor: pointer;
+    }
+
+    .card {
+      background: radial-gradient(circle at top, rgba(255,255,255,0.12), transparent 60%),
+                  var(--color-surface);
+      border-radius: 18px;
+      border: 1px solid var(--color-card-border);
+      box-shadow: var(--shadow-sm);
+      padding: var(--space-16);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card + .card {
+      margin-top: var(--space-8);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: var(--space-12);
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--color-text-secondary);
+      margin-top: 2px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      font-size: 11px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: radial-gradient(circle at 30% 0%, rgba(248,250,252,0.25), transparent 60%),
+                  rgba(15, 23, 42, 0.8);
+      color: #e5e7eb;
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0%, #22c55e, #16a34a);
+    }
+
+    .gauge-wrapper {
+      display: flex;
+      align-items: center;
+      gap: var(--space-16);
+    }
+
+    .gauge {
+      width: 96px;
+      height: 96px;
+      border-radius: 999px;
+      background:
+        conic-gradient(#22c55e 0deg, #22c55e calc(var(--score) * 3.6deg),
+                       rgba(15,23,42,0.24) calc(var(--score) * 3.6deg), rgba(15,23,42,0.35) 360deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 18px 30px rgba(15, 23, 42, 0.6);
+    }
+
+    .gauge::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: inherit;
+      background:
+        radial-gradient(circle at 30% 0%, rgba(255,255,255,0.18), transparent 60%),
+        radial-gradient(circle at 80% 80%, rgba(15,23,42,0.6), transparent 60%),
+        linear-gradient(145deg, #020617, #020617);
+      box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.7);
+    }
+
+    .gauge-inner {
+      position: relative;
+      z-index: 1;
+      color: #e5e7eb;
+      text-align: center;
+    }
+
+    .gauge-score {
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .gauge-label {
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    .gauge-chip-row {
+      display: flex;
+      gap: 4px;
+      justify-content: center;
+      margin-top: 4px;
+    }
+
+    .chip {
+      font-size: 9px;
+      padding: 3px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      background: rgba(15,23,42,0.75);
+    }
+
+    .score-meta {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-8);
+    }
+
+    .score-meta h2 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--color-text-secondary);
+      margin: 0;
+    }
+
+    .score-main-label {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .score-diff {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      color: #22c55e;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .score-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 4px;
+      font-size: 11px;
+    }
+
+    .score-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--color-text-secondary);
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+    }
+
+    .dot.green {
+      background: radial-gradient(circle at 30% 0%, #22c55e, #16a34a);
+    }
+
+    .dot.amber {
+      background: radial-gradient(circle at 30% 0%, #fbbf24, #f59e0b);
+    }
+
+    .dot.red {
+      background: radial-gradient(circle at 30% 0%, #f97373, #ef4444);
+    }
+
+    .dot.teal {
+      background: radial-gradient(circle at 30% 0%, #5eead4, #14b8a6);
+    }
+
+    .chip-soft {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      background: rgba(15, 23, 42, 0.05);
+      color: var(--color-text-secondary);
+    }
+
+    .alerts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .alert-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12px;
+      padding: 6px 8px;
+      border-radius: var(--radius-base);
+      border: 1px solid rgba(148,163,184,0.4);
+      background: rgba(15,23,42,0.04);
+    }
+
+    .alert-row strong {
+      font-weight: 600;
+      display: block;
+    }
+
+    .alert-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #0b1120;
+    }
+
+    .alert-red {
+      background: #fee2e2;
+    }
+
+    .alert-amber {
+      background: #fffbeb;
+    }
+
+    .alert-green {
+      background: #dcfce7;
+    }
+
+    .alert-body {
+      flex: 1;
+      color: var(--color-text-secondary);
+    }
+
+    .quick-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: var(--space-12);
+    }
+
+    .btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background var(--duration-fast) var(--ease-standard),
+                  box-shadow var(--duration-fast) var(--ease-standard),
+                  transform var(--duration-fast) var(--ease-standard),
+                  border-color var(--duration-fast) var(--ease-standard),
+                  color var(--duration-fast) var(--ease-standard);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #20b2aa, #22c55e);
+      color: var(--color-btn-primary-text);
+      box-shadow: 0 10px 20px rgba(34, 197, 94, 0.4);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #1a9b93, #16a34a);
+      transform: translateY(-1px);
+      box-shadow: 0 16px 30px rgba(34, 197, 94, 0.5);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+      box-shadow: 0 4px 10px rgba(34, 197, 94, 0.55);
+    }
+
+    .btn-ghost {
+      background: rgba(15,23,42,0.02);
+      border-color: rgba(148, 163, 184, 0.55);
+      color: var(--color-text-secondary);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15,23,42,0.04);
+    }
+
+    .btn-ghost:active {
+      background: rgba(15,23,42,0.07);
+    }
+
+    .btn-pill {
+      border-radius: 999px;
+      padding-inline: 12px;
+    }
+
+    .tabs-row {
+      display: flex;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.04);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      margin-top: var(--space-12);
+    }
+
+    .tab {
+      flex: 1;
+      border-radius: 999px;
+      padding: 6px 8px;
+      font-size: 11px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--color-text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .tab.active {
+      background: rgba(32,178,170,0.12);
+      color: var(--color-primary);
+      border: 1px solid rgba(45,212,191,0.8);
+      box-shadow: 0 0 0 1px rgba(15,23,42,0.12);
+    }
+
+    .apps-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .app-card {
+      border-radius: 14px;
+      border: 1px solid rgba(148,163,184,0.55);
+      background: radial-gradient(circle at top left, rgba(148,163,184,0.12), transparent 65%),
+                  rgba(15,23,42,0.02);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform var(--duration-fast) var(--ease-standard),
+                  box-shadow var(--duration-fast) var(--ease-standard),
+                  border-color var(--duration-fast) var(--ease-standard),
+                  background var(--duration-fast) var(--ease-standard);
+    }
+
+    .app-card:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(56,189,248,0.8);
+      background: radial-gradient(circle at top, rgba(56,189,248,0.18), transparent 60%),
+                  rgba(15,23,42,0.03);
+    }
+
+    .app-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .app-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .app-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: #0b1120;
+    }
+
+    .app-avatar.blue {
+      background: #dbeafe;
+    }
+
+    .app-avatar.pink {
+      background: #fce7f3;
+    }
+
+    .app-avatar.green {
+      background: #dcfce7;
+    }
+
+    .app-avatar.purple {
+      background: #e0e7ff;
+    }
+
+    .app-name-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-name {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .app-type {
+      font-size: 11px;
+      color: var(--color-text-secondary);
+    }
+
+    .risk-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      border: 1px solid transparent;
+    }
+
+    .risk-high {
+      background: rgba(248, 113, 113, 0.1);
+      border-color: rgba(248, 113, 113, 0.6);
+      color: #b91c1c;
+    }
+
+    .risk-medium {
+      background: rgba(251, 191, 36, 0.1);
+      border-color: rgba(251, 191, 36, 0.6);
+      color: #92400e;
+    }
+
+    .risk-low {
+      background: rgba(52, 211, 153, 0.08);
+      border-color: rgba(52, 211, 153, 0.6);
+      color: #166534;
+    }
+
+    .app-secondary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 2px;
+    }
+
+    .data-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 10px;
+      color: var(--color-text-secondary);
+    }
+
+    .data-chip {
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.6);
+      background: rgba(15,23,42,0.02);
+    }
+
+    .meta-text {
+      font-size: 10px;
+      color: var(--color-text-secondary);
+      text-align: right;
+    }
+
+    .app-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4px;
+      font-size: 11px;
+    }
+
+    .link {
+      color: var(--color-primary);
+      cursor: pointer;
+    }
+
+    .link-muted {
+      color: var(--color-text-secondary);
+      cursor: pointer;
+    }
+
+    .pill-outline {
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px dashed rgba(148,163,184,0.7);
+      font-size: 10px;
+      color: var(--color-text-secondary);
+    }
+
+    .permissions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .perm-row {
+      border-radius: 12px;
+      border: 1px solid rgba(148,163,184,0.55);
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: rgba(15,23,42,0.02);
+    }
+
+    .perm-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .perm-label {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .perm-label-title {
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .perm-label-meta {
+      font-size: 10px;
+      color: var(--color-text-secondary);
+    }
+
+    .toggle {
+      width: 34px;
+      height: 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.7);
+      background: rgba(15,23,42,0.06);
+      position: relative;
+      cursor: pointer;
+      transition: background var(--duration-fast) var(--ease-standard),
+                  border-color var(--duration-fast) var(--ease-standard);
+    }
+
+    .toggle-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      box-shadow: 0 1px 3px rgba(15,23,42,0.5);
+      transition: transform var(--duration-fast) var(--ease-standard);
+    }
+
+    .toggle[data-on="true"] {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      border-color: rgba(34,197,94,0.9);
+    }
+
+    .toggle[data-on="true"] .toggle-thumb {
+      transform: translateX(14px);
+      background: #f9fafb;
+    }
+
+    .perm-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      color: var(--color-text-secondary);
+    }
+
+    .perm-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .small-link {
+      font-size: 10px;
+      color: var(--color-primary);
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(100%);
+      background: rgba(15,23,42,0.97);
+      color: #e5e7eb;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 16px 30px rgba(15,23,42,0.9);
+      border: 1px solid rgba(248,250,252,0.18);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--duration-normal) var(--ease-standard),
+                  transform var(--duration-normal) var(--ease-standard);
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+
+    .toast-pill {
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(34,197,94,0.16);
+      border: 1px solid rgba(34,197,94,0.5);
+      font-size: 10px;
+      color: #bbf7d0;
+    }
+
+    /* ===== Simplified bottom navigation (monoline icons) ===== */
+    .bottom-nav {
+      position: sticky;
+      bottom: 0;
+      margin-top: auto;
+      padding: 8px 4px 4px;
+      border-top: 1px solid rgba(148,163,184,0.4);
+      background: rgba(15,23,42,0.02);
+      display: flex;
+      gap: 4px;
+    }
+
+    .nav-item {
+      flex: 1;
+      border-radius: 10px;
+      padding: 6px 4px;
+      font-size: 11px;
+      color: var(--color-text-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: color var(--duration-fast) var(--ease-standard),
+                  background var(--duration-fast) var(--ease-standard),
+                  transform var(--duration-fast) var(--ease-standard);
+    }
+
+    .nav-item svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+    }
+
+    .nav-item-label {
+      font-size: 11px;
+    }
+
+    .nav-item.active {
+      color: var(--color-primary);
+      background: rgba(32,178,170,0.08);
+      transform: translateY(-1px);
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-16);
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    .section-caption {
+      font-size: 11px;
+      color: var(--color-text-secondary);
+      margin-top: 6px;
+    }
+
+    .inline-kpi-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--color-text-secondary);
+    }
+
+    .kpi-pill {
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.55);
+      background: rgba(15,23,42,0.02);
+    }
+
+    .badge-soft {
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      background: rgba(56,189,248,0.12);
+      border: 1px solid rgba(56,189,248,0.7);
+      color: #0369a1;
+    }
+
+    .mono {
+      font-family: var(--font-family-mono);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="status-bar">
+      <span>PrivacyHub Demo</span>
+      <span id="statusCounter">Session: 0 actions</span>
+    </div>
+
+    <header class="header">
+      <div class="logo-mark">
+        <div class="logo-icon">
+          <div class="logo-inner">PH</div>
+        </div>
+        <div class="logo-text">
+          <span>PrivacyHub</span>
+          <span>Your personal data, your control</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-button theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          ☾
+        </button>
+        <button class="icon-button" id="bellButton" aria-label="Notifications">
+          🔔
+        </button>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- HOME / DASHBOARD -->
+      <section class="screen active" id="screen-home">
+        <div class="card" id="scoreCard">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Privacy Score</div>
+              <div class="card-subtitle">Snapshot of your current risk</div>
+            </div>
+            <div class="pill">
+              <span class="pill-dot"></span>
+              Live risk engine
+            </div>
+          </div>
+          <div class="gauge-wrapper">
+            <div class="gauge" id="gauge" style="--score:72">
+              <div class="gauge-inner">
+                <div class="gauge-score" id="scoreValue">72%</div>
+                <div class="gauge-label">Moderate</div>
+                <div class="gauge-chip-row">
+                  <span class="chip mono">14 trackers blocked</span>
+                </div>
+              </div>
+            </div>
+            <div class="score-meta">
+              <h2>THIS WEEK</h2>
+              <div class="score-main-label">Privacy improving</div>
+              <div class="score-diff">
+                ▲ +8 pts
+                <span style="color:#bbf7d0;">vs last week</span>
+              </div>
+              <div class="inline-kpi-row">
+                <div class="kpi-pill">3 apps blocked</div>
+                <div class="kpi-pill">12 permissions revoked</div>
+              </div>
+              <div class="score-list">
+                <div class="score-item">
+                  <span class="dot green"></span>
+                  <span>12 Low-risk apps</span>
+                </div>
+                <div class="score-item">
+                  <span class="dot amber"></span>
+                  <span>7 Medium-risk</span>
+                </div>
+                <div class="score-item">
+                  <span class="dot red"></span>
+                  <span>3 High-risk</span>
+                </div>
+                <div class="score-item">
+                  <span class="dot teal"></span>
+                  <span>5 deleted this week</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="section-caption">
+            Each point is earned by blocking trackers, revoking permissions, or deleting stored data.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Critical alerts</div>
+              <div class="card-subtitle">Things you should fix first</div>
+            </div>
+            <span class="badge-soft">AI triaged</span>
+          </div>
+          <div class="alerts-list" id="alertsList">
+            <!-- Alerts populated by JS -->
+          </div>
+          <div class="quick-actions">
+            <button class="btn btn-primary btn-pill" id="btnFixCritical">
+              ⚡ Fix all in 2 taps
+            </button>
+            <button class="btn btn-ghost btn-pill" id="btnReviewAlerts">
+              View details
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title-row">
+            <div class="section-title">Quick actions</div>
+          </div>
+          <div class="tabs-row" id="quickTabs">
+            <button class="tab active" data-target="apps">
+              📱 <span>Scan apps</span>
+            </button>
+            <button class="tab" data-target="permissions">
+              🔐 <span>Review permissions</span>
+            </button>
+            <button class="tab" data-target="vault">
+              🔒 <span>My data vault</span>
+            </button>
+          </div>
+          <div id="quickPanel-apps" class="section-caption" style="margin-top:10px;">
+            We found <strong>22 apps</strong> with access to your location and contacts.
+            Start with the <strong>Connected Apps</strong> tab below.
+          </div>
+          <div id="quickPanel-permissions" class="section-caption" style="display:none;margin-top:10px;">
+            9 apps are using your location in the background.
+            Tighten this in <strong>Permissions</strong>.
+          </div>
+          <div id="quickPanel-vault" class="section-caption" style="display:none;margin-top:10px;">
+            Your vault is empty. Add ID or health documents to control exactly who sees them.
+          </div>
+        </div>
+      </section>
+
+      <!-- CONNECTED APPS -->
+      <section class="screen" id="screen-apps">
+        <div class="section-title-row">
+          <div class="section-title">Connected apps</div>
+          <div class="section-link" id="btnRescanApps">Rescan</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Top risk apps</div>
+              <div class="card-subtitle">Sorted by highest risk first</div>
+            </div>
+            <span class="chip-soft mono">22 total</span>
+          </div>
+          <div class="apps-grid" id="appsGrid">
+            <!-- App cards via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- PERMISSIONS -->
+      <section class="screen" id="screen-permissions">
+        <div class="section-title-row">
+          <div class="section-title">Permissions</div>
+          <div class="section-link" id="btnTightenAll">Tighten all</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Smart rules</div>
+              <div class="card-subtitle">Control when and why apps can access data</div>
+            </div>
+            <span class="chip-soft">Prototype – mock data</span>
+          </div>
+          <div class="permissions-list" id="permissionsList">
+            <!-- Permission rows via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS (lightweight for demo) -->
+      <section class="screen" id="screen-settings">
+        <div class="section-title-row">
+          <div class="section-title">Settings</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Profile</div>
+              <div class="card-subtitle">Demo user only – no real data stored</div>
+            </div>
+            <span class="chip-soft">Local only</span>
+          </div>
+          <div class="alerts-list">
+            <div class="alert-row">
+              <div class="alert-icon alert-green">✓</div>
+              <div class="alert-body">
+                <strong>No account required</strong>
+                This demo runs entirely in your browser. Nothing is sent to a server.
+              </div>
+            </div>
+            <div class="alert-row">
+              <div class="alert-icon alert-amber">!</div>
+              <div class="alert-body">
+                <strong>Prototype only</strong>
+                All apps, permissions, and alerts are sample data to help you test flows.
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="section-title-row">
+            <div class="section-title">About this demo</div>
+          </div>
+          <div class="section-caption">
+            Use this prototype to validate:<br />
+            • Do people understand the <strong>Privacy Score</strong> quickly?<br />
+            • Can they <strong>find high-risk apps</strong> without help?<br />
+            • Do they feel more in control after using it?
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-screen="home" aria-label="Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span class="nav-item-label">Home</span>
+      </button>
+      <button class="nav-item" data-screen="apps" aria-label="Apps">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="14" y="14" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+        </svg>
+        <span class="nav-item-label">Apps</span>
+      </button>
+      <button class="nav-item" data-screen="permissions" aria-label="Permissions">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+        <span class="nav-item-label">Permissions</span>
+      </button>
+      <button class="nav-item" data-screen="settings" aria-label="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M12 1v6m0 6v6M4.22 4.22l4.24 4.24m2.12 2.12l4.24 4.24M1 12h6m6 0h6m-17.78 7.78l4.24-4.24m2.12-2.12l4.24-4.24"></path>
+        </svg>
+        <span class="nav-item-label">Settings</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="toast" id="toast">
+    <span class="toast-pill">Action saved</span>
+    <span id="toastMessage">Your changes have been applied.</span>
+  </div>
+
+  <script>
+    // ------- Mock data -------
+    const apps = [
+      {
+        id: "fb",
+        name: "Facebook",
+        type: "Social · High tracking",
+        avatar: { label: "f", color: "blue" },
+        risk: "high",
+        riskLabel: "HIGH RISK",
+        data: ["Location", "Contacts", "Photos", "Ad ID"],
+        connected: "18 months ago",
+        lastAccessed: "Just now"
+      },
+      {
+        id: "ig",
+        name: "Instagram",
+        type: "Social · Meta",
+        avatar: { label: "ig", color: "pink" },
+        risk: "high",
+        riskLabel: "HIGH RISK",
+        data: ["Photos", "Followers", "Ad ID"],
+        connected: "2 years ago",
+        lastAccessed: "2 min ago"
+      },
+      {
+        id: "tt",
+        name: "TikTok",
+        type: "Video · Short-form",
+        avatar: { label: "tt", color: "purple" },
+        risk: "high",
+        riskLabel: "CRITICAL",
+        data: ["Location", "Contacts", "Usage", "Ad ID"],
+        connected: "11 months ago",
+        lastAccessed: "Today"
+      },
+      {
+        id: "gm",
+        name: "Gmail",
+        type: "Communication",
+        avatar: { label: "g", color: "green" },
+        risk: "medium",
+        riskLabel: "MEDIUM",
+        data: ["Email", "Contacts"],
+        connected: "5 years ago",
+        lastAccessed: "Today"
+      },
+      {
+        id: "maps",
+        name: "Google Maps",
+        type: "Navigation",
+        avatar: { label: "m", color: "blue" },
+        risk: "medium",
+        riskLabel: "MEDIUM",
+        data: ["Location", "Home/Work"],
+        connected: "3 years ago",
+        lastAccessed: "10 min ago"
+      }
+    ];
+
+    const permissions = [
+      {
+        id: "location",
+        label: "Location",
+        summary: "9 apps can see where you are",
+        rule: "Allowed weekdays, 9–18h",
+        on: true
+      },
+      {
+        id: "camera",
+        label: "Camera",
+        summary: "3 apps can use your camera",
+        rule: "Prompt every time",
+        on: true
+      },
+      {
+        id: "contacts",
+        label: "Contacts",
+        summary: "7 apps can read your contacts",
+        rule: "Only messaging apps",
+        on: true
+      },
+      {
+        id: "microphone",
+        label: "Microphone",
+        summary: "2 apps listen in calls",
+        rule: "Only while using",
+        on: true
+      }
+    ];
+
+    const alerts = [
+      {
+        severity: "high",
+        title: "Data broker detected",
+        body: "2 apps are sending identifiers to third‑party ad networks."
+      },
+      {
+        severity: "medium",
+        title: "Excessive permissions",
+        body: "Facebook and TikTok are using location in the background."
+      },
+      {
+        severity: "low",
+        title: "Old connections",
+        body: "5 apps haven't been used in 6+ months – safe to review."
+      }
+    ];
+
+    // ------- DOM helpers -------
+    const qs = (sel, el = document) => el.querySelector(sel);
+    const qsa = (sel, el = document) => Array.from(el.querySelectorAll(sel));
+
+    const toastEl = qs("#toast");
+    const toastMsgEl = qs("#toastMessage");
+    let toastTimer = null;
+    let actionCount = 0;
+    const statusCounterEl = qs("#statusCounter");
+
+    function showToast(message) {
+      toastMsgEl.textContent = message;
+      toastEl.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2200);
+    }
+
+    function bumpActionCount() {
+      actionCount += 1;
+      statusCounterEl.textContent = `Session: ${actionCount} action${actionCount === 1 ? "" : "s"}`;
+    }
+
+    // ------- Screen navigation -------
+    const screens = {
+      home: qs("#screen-home"),
+      apps: qs("#screen-apps"),
+      permissions: qs("#screen-permissions"),
+      settings: qs("#screen-settings")
+    };
+
+    qsa(".nav-item").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-screen");
+        if (!target) return;
+
+        qsa(".nav-item").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        Object.values(screens).forEach(s => s.classList.remove("active"));
+        screens[target].classList.add("active");
+
+        bumpActionCount();
+      });
+    });
+
+    // ------- Quick tabs -------
+    const quickTabs = qs("#quickTabs");
+    quickTabs.addEventListener("click", e => {
+      const tab = e.target.closest(".tab");
+      if (!tab) return;
+      const target = tab.getAttribute("data-target");
+      qsa(".tab", quickTabs).forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+
+      ["apps", "permissions", "vault"].forEach(name => {
+        const panel = qs(`#quickPanel-${name}`);
+        if (panel) {
+          panel.style.display = name === target ? "block" : "none";
+        }
+      });
+      bumpActionCount();
+    });
+
+    // ------- Populate alerts -------
+    const alertsListEl = qs("#alertsList");
+    alerts.forEach(alert => {
+      const row = document.createElement("div");
+      row.className = "alert-row";
+      const icon = document.createElement("div");
+      const body = document.createElement("div");
+      body.className = "alert-body";
+
+      let iconClass = "alert-green";
+      let symbol = "ℹ";
+      if (alert.severity === "high") {
+        iconClass = "alert-red";
+        symbol = "!";
+      } else if (alert.severity === "medium") {
+        iconClass = "alert-amber";
+        symbol = "⚠";
+      }
+
+      icon.className = `alert-icon ${iconClass}`;
+      icon.textContent = symbol;
+      body.innerHTML = `<strong>${alert.title}</strong>${alert.body}`;
+
+      row.appendChild(icon);
+      row.appendChild(body);
+      alertsListEl.appendChild(row);
+    });
+
+    // ------- Populate apps -------
+    const appsGridEl = qs("#appsGrid");
+    function renderApps() {
+      appsGridEl.innerHTML = "";
+      apps.forEach(app => {
+        const card = document.createElement("div");
+        card.className = "app-card";
+        card.setAttribute("data-app-id", app.id);
+
+        const header = document.createElement("div");
+        header.className = "app-card-header";
+
+        const meta = document.createElement("div");
+        meta.className = "app-meta";
+
+        const avatar = document.createElement("div");
+        avatar.className = `app-avatar ${app.avatar.color}`;
+        avatar.textContent = app.avatar.label.toUpperCase();
+
+        const nameCol = document.createElement("div");
+        nameCol.className = "app-name-col";
+        const nameEl = document.createElement("div");
+        nameEl.className = "app-name";
+        nameEl.textContent = app.name;
+        const typeEl = document.createElement("div");
+        typeEl.className = "app-type";
+        typeEl.textContent = app.type;
+        nameCol.appendChild(nameEl);
+        nameCol.appendChild(typeEl);
+
+        meta.appendChild(avatar);
+        meta.appendChild(nameCol);
+
+        const risk = document.createElement("div");
+        risk.className = "risk-badge " + (app.risk === "high" ? "risk-high" : app.risk === "medium" ? "risk-medium" : "risk-low");
+        risk.innerHTML = `<span>${app.riskLabel}</span>`;
+
+        header.appendChild(meta);
+        header.appendChild(risk);
+
+        const secondary = document.createElement("div");
+        secondary.className = "app-secondary-row";
+
+        const chips = document.createElement("div");
+        chips.className = "data-chips";
+        app.data.forEach(d => {
+          const chip = document.createElement("span");
+          chip.className = "data-chip";
+          chip.textContent = d;
+          chips.appendChild(chip);
+        });
+
+        const metaRight = document.createElement("div");
+        metaRight.className = "meta-text";
+        metaRight.innerHTML = `Connected: ${app.connected}<br/>Last accessed: ${app.lastAccessed}`;
+
+        secondary.appendChild(chips);
+        secondary.appendChild(metaRight);
+
+        const actions = document.createElement("div");
+        actions.className = "app-actions";
+        const del = document.createElement("span");
+        del.className = "link";
+        del.textContent = "Request deletion";
+        del.addEventListener("click", e => {
+          e.stopPropagation();
+          simulateDeletion(app.id);
+        });
+
+        const more = document.createElement("span");
+        more.className = "link-muted";
+        more.textContent = "View details";
+
+        actions.appendChild(del);
+        actions.appendChild(more);
+
+        card.appendChild(header);
+        card.appendChild(secondary);
+        card.appendChild(actions);
+        appsGridEl.appendChild(card);
+      });
+    }
+
+    function simulateDeletion(appId) {
+      const app = apps.find(a => a.id === appId);
+      if (!app) return;
+      showToast(`Sent deletion request to ${app.name}`);
+      bumpActionCount();
+    }
+
+    renderApps();
+
+    // ------- Permissions -------
+    const permsListEl = qs("#permissionsList");
+    function renderPermissions() {
+      permsListEl.innerHTML = "";
+      permissions.forEach(perm => {
+        const row = document.createElement("div");
+        row.className = "perm-row";
+        row.setAttribute("data-perm-id", perm.id);
+
+        const top = document.createElement("div");
+        top.className = "perm-top";
+
+        const label = document.createElement("div");
+        label.className = "perm-label";
+        const title = document.createElement("div");
+        title.className = "perm-label-title";
+        title.textContent = perm.label;
+        const meta = document.createElement("div");
+        meta.className = "perm-label-meta";
+        meta.textContent = perm.summary;
+        label.appendChild(title);
+        label.appendChild(meta);
+
+        const toggle = document.createElement("div");
+        toggle.className = "toggle";
+        toggle.dataset.on = perm.on ? "true" : "false";
+        toggle.setAttribute("role", "switch");
+        toggle.setAttribute("aria-checked", perm.on ? "true" : "false");
+        const thumb = document.createElement("div");
+        thumb.className = "toggle-thumb";
+        toggle.appendChild(thumb);
+        toggle.addEventListener("click", () => {
+          const isOn = toggle.dataset.on === "true";
+          toggle.dataset.on = isOn ? "false" : "true";
+          toggle.setAttribute("aria-checked", isOn ? "false" : "true");
+          perm.on = !isOn;
+          showToast(`${perm.label} now ${perm.on ? "allowed" : "blocked"} for most apps`);
+          bumpActionCount();
+        });
+
+        top.appendChild(label);
+        top.appendChild(toggle);
+
+        const bottom = document.createElement("div");
+        bottom.className = "perm-bottom";
+        const rule = document.createElement("div");
+        rule.textContent = perm.rule;
+        const actions = document.createElement("div");
+        actions.className = "perm-actions";
+        const setTime = document.createElement("span");
+        setTime.className = "small-link";
+        setTime.textContent = "Set time";
+        const setPurpose = document.createElement("span");
+        setPurpose.className = "small-link";
+        setPurpose.textContent = "Set purpose";
+        actions.appendChild(setTime);
+        actions.appendChild(setPurpose);
+
+        setTime.addEventListener("click", () => {
+          showToast(`Time rule opened for ${perm.label} (demo only)`);
+          bumpActionCount();
+        });
+        setPurpose.addEventListener("click", () => {
+          showToast(`Purpose rule opened for ${perm.label} (demo only)`);
+          bumpActionCount();
+        });
+
+        bottom.appendChild(rule);
+        bottom.appendChild(actions);
+
+        row.appendChild(top);
+        row.appendChild(bottom);
+        permsListEl.appendChild(row);
+      });
+    }
+
+    renderPermissions();
+
+    // Tighten all button
+    qs("#btnTightenAll").addEventListener("click", () => {
+      permissions.forEach(p => (p.on = false));
+      renderPermissions();
+      showToast("All non-essential permissions set to ask every time");
+      bumpActionCount();
+    });
+
+    // Rescan apps
+    qs("#btnRescanApps").addEventListener("click", () => {
+      showToast("Rescan complete – no new apps detected");
+      bumpActionCount();
+    });
+
+    // Fix critical – navigate to apps + show toast
+    qs("#btnFixCritical").addEventListener("click", () => {
+      const appsTab = qsa(".nav-item").find(b => b.dataset.screen === "apps");
+      if (appsTab) appsTab.click();
+      showToast("Jumped to your highest-risk apps");
+    });
+
+    qs("#btnReviewAlerts").addEventListener("click", () => {
+      showToast("Use this card in testing to discuss which alert feels scariest");
+      bumpActionCount();
+    });
+
+    // Bell button
+    qs("#bellButton").addEventListener("click", () => {
+      showToast("In a real build, this would open your alert history");
+      bumpActionCount();
+    });
+
+    // Theme toggle
+    const themeToggleBtn = qs("#themeToggle");
+    let explicitTheme = null;
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-color-scheme", theme);
+      themeToggleBtn.textContent = theme === "dark" ? "☀" : "☾";
+    }
+
+    themeToggleBtn.addEventListener("click", () => {
+      const current = explicitTheme || document.documentElement.getAttribute("data-color-scheme") || "light";
+      const next = current === "light" ? "dark" : "light";
+      explicitTheme = next;
+      applyTheme(next);
+      bumpActionCount();
+    });
+
+    // Initial status text
+    statusCounterEl.textContent = "Session: 0 actions";
+  </script>
+</body>
+</html>
+```
+

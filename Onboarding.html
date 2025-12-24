@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrivacyHub Onboarding</title>
+
+<style>
+:root {
+  --bg:#020617;
+  --card:#020617;
+  --border:rgba(148,163,184,.35);
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+  --primary:#5eead4;
+  --danger:#f87171;
+  --success:#22c55e;
+  --radius:18px;
+}
+
+* { box-sizing:border-box; font-family:system-ui; }
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  display:flex;
+  justify-content:center;
+}
+
+.app {
+  width:100%;
+  max-width:420px;
+  min-height:100vh;
+  padding:20px;
+}
+
+.card {
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:20px;
+  background:radial-gradient(circle at top, rgba(255,255,255,.08), transparent 60%);
+}
+
+h1 { font-size:22px; margin:0 0 8px; }
+p { font-size:14px; color:var(--muted); }
+
+button {
+  width:100%;
+  padding:14px;
+  margin-top:14px;
+  border-radius:14px;
+  border:none;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.primary {
+  background:linear-gradient(135deg,#22c55e,#5eead4);
+  color:#020617;
+}
+
+.secondary {
+  background:transparent;
+  color:var(--text);
+  border:1px solid var(--border);
+}
+
+.input {
+  margin-top:14px;
+}
+
+input {
+  width:100%;
+  padding:14px;
+  border-radius:12px;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--border);
+  color:var(--text);
+  font-size:14px;
+}
+
+.step {
+  display:none;
+}
+.step.active {
+  display:block;
+}
+
+.permission {
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:14px;
+  margin-top:12px;
+}
+
+.permission strong {
+  display:block;
+  font-size:14px;
+}
+
+.permission span {
+  font-size:12px;
+  color:var(--muted);
+}
+
+.progress {
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:12px;
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<!-- STEP 1 -->
+<div class="step active card">
+  <div class="progress">Step 1 of 6</div>
+  <h1>Welcome to PrivacyHub</h1>
+  <p>
+    PrivacyHub helps you see, control, and reduce how your personal data is used
+    across apps and online services.
+  </p>
+  <p>
+    <strong>No account required.</strong><br>
+    All scanning happens locally on your device.
+  </p>
+  <button class="primary" onclick="next()">Get started</button>
+</div>
+
+<!-- STEP 2 -->
+<div class="step card">
+  <div class="progress">Step 2 of 6</div>
+  <h1>About you</h1>
+  <p>
+    This helps us personalize your privacy report.
+    Your details stay on your device.
+  </p>
+
+  <div class="input">
+    <input placeholder="Full name" id="name">
+  </div>
+  <div class="input">
+    <input placeholder="Primary email address" id="email">
+  </div>
+
+  <button class="primary" onclick="next()">Continue</button>
+</div>
+
+<!-- STEP 3 -->
+<div class="step card">
+  <div class="progress">Step 3 of 6</div>
+  <h1>Scan installed apps</h1>
+  <p>
+    We’ll scan the apps installed on your phone to:
+  </p>
+
+  <div class="permission">
+    <strong>✔ Identify high-risk apps</strong>
+    <span>Based on permissions, trackers, and background activity</span>
+  </div>
+
+  <div class="permission">
+    <strong>✔ Show what data each app can access</strong>
+    <span>Location, contacts, microphone, camera, etc.</span>
+  </div>
+
+  <p style="margin-top:12px;">
+    We do <strong>not</strong> read app content or messages.
+  </p>
+
+  <button class="primary" onclick="next()">Allow app scan</button>
+</div>
+
+<!-- STEP 4 -->
+<div class="step card">
+  <div class="progress">Step 4 of 6</div>
+  <h1>Scan email for sign-ups</h1>
+  <p>
+    With your permission, PrivacyHub can scan your email inbox metadata to find:
+  </p>
+
+  <div class="permission">
+    <strong>✔ Websites & apps you signed up for</strong>
+    <span>Accounts created using this email</span>
+  </div>
+
+  <div class="permission">
+    <strong>✔ Old & unused services</strong>
+    <span>So you can request data deletion</span>
+  </div>
+
+  <p style="margin-top:12px;">
+    We only scan sender names & subjects —<br>
+    <strong>not email content.</strong>
+  </p>
+
+  <button class="primary" onclick="next()">Allow email scan</button>
+  <button class="secondary" onclick="next()">Skip for now</button>
+</div>
+
+<!-- STEP 5 -->
+<div class="step card">
+  <div class="progress">Step 5 of 6</div>
+  <h1>Permissions summary</h1>
+  <p>You’re allowing PrivacyHub to:</p>
+
+  <div class="permission">
+    <strong>Installed apps access</strong>
+    <span>To analyze permissions & risk</span>
+  </div>
+
+  <div class="permission">
+    <strong>Email metadata access</strong>
+    <span>To detect online accounts</span>
+  </div>
+
+  <p style="margin-top:12px;">
+    You can revoke any permission at any time.
+  </p>
+
+  <button class="primary" onclick="next()">Confirm & start scan</button>
+</div>
+
+<!-- STEP 6 -->
+<div class="step card">
+  <div class="progress">Step 6 of 6</div>
+  <h1>Scanning your privacy</h1>
+  <p>
+    This may take a few moments.
+  </p>
+
+  <p style="margin-top:12px;">
+    • Analyzing installed apps<br>
+    • Checking permissions<br>
+    • Finding connected services
+  </p>
+
+  <button class="primary" onclick="next()">View results</button>
+</div>
+
+<!-- DONE -->
+<div class="step card">
+  <h1>You're all set 🎉</h1>
+  <p>
+    PrivacyHub has finished analyzing your device.
+  </p>
+  <p>
+    You’re now in control of your personal data.
+  </p>
+
+  <button class="primary">Go to dashboard</button>
+</div>
+
+</div>
+
+<script>
+let current = 0;
+const steps = document.querySelectorAll('.step');
+
+function next() {
+  steps[current].classList.remove('active');
+  current++;
+  if (steps[current]) {
+    steps[current].classList.add('active');
+  }
+}
+</script>
+
+</body>
+</html>
